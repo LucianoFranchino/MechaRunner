@@ -22,6 +22,19 @@ public class GameManager : MonoBehaviour
 
     public event Action<GameState> StateChanged;
 
+    /// <summary>Veces que se puede revivir viendo un anuncio en una misma partida.</summary>
+    public const int MaxRevives = 2;
+    [Tooltip("Segundos de invulnerabilidad al revivir (los huecos no lo tiran mientras dure).")]
+    [SerializeField] private float reviveGraceSeconds = 3f;
+
+    public int RevivesUsed { get; private set; }
+    public int RevivesLeft => MaxRevives - RevivesUsed;
+    /// <summary>Se puede ofrecer revivir: la partida terminó y quedan revividas.</summary>
+    public bool CanRevive => IsGameOver && RevivesUsed < MaxRevives;
+
+    private bool leaving;
+    private float runStartTime;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -32,6 +45,12 @@ public class GameManager : MonoBehaviour
         Instance = this;
         State = GameState.Playing;
         Time.timeScale = 1f;
+    }
+
+    private void Start()
+    {
+        runStartTime = Time.time;
+        FirebaseService.LogEvent("run_start");
     }
 
     private void OnDestroy()
@@ -87,9 +106,42 @@ public class GameManager : MonoBehaviour
         SetState(GameState.GameOver);
     }
 
-    public void Restart()
+    /// <summary>
+    /// Revive después de ver el anuncio: vida completa, unos segundos de invulnerabilidad (sube al piso si
+    /// cayó en un hueco) y la partida sigue con el mismo puntaje y monedas.
+    /// </summary>
+    public void Revive()
     {
+        if (!CanRevive) return;
+        var health = FindAnyObjectByType<PlayerHealth>();
+        if (health == null) return;
+
+        RevivesUsed++;
+        health.Revive(reviveGraceSeconds);
+        Time.timeScale = 1f;
+        SetScoring(true);
+        FirebaseService.LogEvent("revive", "count", RevivesUsed);
+        SetState(GameState.Playing);
+    }
+
+    // Se sale de la partida (reintentar o menú): cuenta para la frecuencia del intersticial y lo muestra
+    // si corresponde; la escena cambia al cerrarse el anuncio.
+    private void LeaveRun(Action load)
+    {
+        if (leaving) return;
+        leaving = true;
         SaveSystem.SaveIfDirty();
+        int score = ScoreManager.instance != null ? Mathf.RoundToInt(ScoreManager.instance.scoreCount) : 0;
+        FirebaseService.LogEvent("run_end", "score", score, "seconds", Mathf.RoundToInt(Time.time - runStartTime), "revives", RevivesUsed);
+        AdsService.RunFinished(load);
+    }
+
+    public void Restart() => LeaveRun(ReloadScene);
+
+    public void GoToMenu() => LeaveRun(LoadMenu);
+
+    private void ReloadScene()
+    {
         Time.timeScale = 1f;
         var scene = SceneManager.GetActiveScene();
 #if UNITY_EDITOR
@@ -103,9 +155,8 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(scene.buildIndex);
     }
 
-    public void GoToMenu()
+    private static void LoadMenu()
     {
-        SaveSystem.SaveIfDirty();
         Time.timeScale = 1f;
         SceneManager.LoadScene(0);
     }

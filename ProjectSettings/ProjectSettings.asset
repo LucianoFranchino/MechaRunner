@@ -848,6 +848,7 @@ PlayerSettings:
   webGLCloseOnQuit: 0
   webWasm2023: 0
   scriptingDefineSymbols:
+    Android: 
     Standalone: 
   additionalCompilerArguments: {}
   platformArchitecture: {}

@@ -36,4 +36,32 @@ public static class FirebaseService
         });
 #endif
     }
+
+    /// <summary>Evento de Analytics con un parámetro numérico opcional. No hace nada en el Editor o sin Firebase.</summary>
+    public static void LogEvent(string name, string param = null, long value = 0)
+    {
+#if !UNITY_EDITOR
+        if (!Ready) return;
+        if (param == null) FirebaseAnalytics.LogEvent(name);
+        else FirebaseAnalytics.LogEvent(name, param, value);
+#endif
+    }
+
+    /// <summary>Evento de Analytics con un parámetro de texto.</summary>
+    public static void LogEvent(string name, string param, string value)
+    {
+#if !UNITY_EDITOR
+        if (!Ready) return;
+        FirebaseAnalytics.LogEvent(name, param, value);
+#endif
+    }
+
+    /// <summary>Evento con varios parámetros numéricos (fin de partida).</summary>
+    public static void LogEvent(string name, string p1, long v1, string p2, long v2, string p3, long v3)
+    {
+#if !UNITY_EDITOR
+        if (!Ready) return;
+        FirebaseAnalytics.LogEvent(name, new Parameter(p1, v1), new Parameter(p2, v2), new Parameter(p3, v3));
+#endif
+    }
 }

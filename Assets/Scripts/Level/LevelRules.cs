@@ -61,12 +61,38 @@ public class LevelRules : MonoBehaviour
         PlayerOverPit = false;
     }
 
+    /// <summary>Al revivir: si cayó por un hueco, vuelve parado sobre el piso y el piso vuelve a sostenerlo.</summary>
+    public void RecoverPlayer()
+    {
+        if (playerBody == null || ground == null) return;
+        if (ignoringGround)
+        {
+            Physics2D.IgnoreCollision(playerBody, ground, false);
+            ignoringGround = false;
+        }
+        PlayerOverPit = false;
+
+        float top = ground.bounds.max.y;
+        if (playerBody.bounds.min.y >= top - 0.05f) return;
+        var body = playerHealth.transform;
+        float feetOffset = body.position.y - playerBody.bounds.min.y;
+        body.position = new Vector3(body.position.x, top + feetOffset + 0.05f, body.position.z);
+        if (body.TryGetComponent(out Rigidbody2D rb)) rb.linearVelocity = Vector2.zero;
+        Physics2D.SyncTransforms();
+    }
+
     private void Update()
     {
         if (playerBody == null || ground == null) return;
 
         float x = playerBody.bounds.center.x;
         bool over = Pit.Covers(x, pitEdgeMargin) && !playerHealth.IsDead;
+        // Recién revivido: los huecos no lo tiran (la gracia dura hasta terminar de pasar el hueco)
+        if (over && playerHealth.InReviveGrace)
+        {
+            playerHealth.ExtendReviveGrace(0.3f);
+            over = false;
+        }
         PlayerOverPit = over;
         if (over != ignoringGround)
         {

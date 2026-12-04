@@ -33,6 +33,11 @@ public class PlayerHealth : MonoBehaviour
     }
 
     private float invulnerableUntil;
+    private float reviveGraceUntil;
+    private int maxHealth;
+
+    /// <summary>Recién revivido: invulnerable y los huecos no lo tiran.</summary>
+    public bool InReviveGrace => !IsDead && Time.time < reviveGraceUntil;
     // Todas las partes del personaje (el Robot está armado por piezas, sin sprite en la raíz)
     private SpriteRenderer[] spriteRenderers;
     private bool visible = true;
@@ -40,6 +45,24 @@ public class PlayerHealth : MonoBehaviour
     private void Awake()
     {
         spriteRenderers = GetComponentsInChildren<SpriteRenderer>(true);
+        maxHealth = playerHealth;
+    }
+
+    /// <summary>Vuelve a la partida con la vida completa y unos segundos de gracia (parpadea como al recibir daño).</summary>
+    public void Revive(float graceSeconds)
+    {
+        if (!IsDead) return;
+        IsDead = false;
+        playerHealth = maxHealth;
+        invulnerableUntil = reviveGraceUntil = Time.time + graceSeconds;
+        if (LevelRules.Current != null) LevelRules.Current.RecoverPlayer();
+    }
+
+    /// <summary>Estira la gracia (ej. mientras pasa por encima de un hueco).</summary>
+    public void ExtendReviveGrace(float seconds)
+    {
+        reviveGraceUntil = Mathf.Max(reviveGraceUntil, Time.time + seconds);
+        invulnerableUntil = Mathf.Max(invulnerableUntil, reviveGraceUntil);
     }
 
     private void Update()

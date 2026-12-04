@@ -90,7 +90,15 @@ public class GameOverSequence : MonoBehaviour, IPointerClickHandler
 
     private void OnStateChanged(GameState state)
     {
-        if (state == GameState.GameOver) gameObject.SetActive(true);
+        if (state != GameState.GameOver) return;
+        // Antes de los resultados se ofrece revivir con un anuncio (si quedan revividas y hay uno cargado)
+        if (RevivePrompt.TryOffer(ShowResults)) return;
+        ShowResults();
+    }
+
+    private void ShowResults()
+    {
+        if (GameManager.IsGameOver) gameObject.SetActive(true);
     }
 
     private void OnEnable()
