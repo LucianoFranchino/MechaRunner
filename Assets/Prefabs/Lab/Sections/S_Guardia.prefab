@@ -110,7 +110,7 @@ MonoBehaviour:
     localPosition: {x: 7, y: 0.8117981}
     localScale: {x: 0.42, y: 0.42, z: 0.42}
     stretchWithSpeed: 0
-    leadingEdge: 1.6648574
+    leadingEdge: 1.3285627
   - prefab: {fileID: 315509876435490909, guid: 8d9f1a0b750dc4a4e8ff346ec193ed4e, type: 3}
     localPosition: {x: 10, y: 0.65}
     localScale: {x: 0.4, y: 0.4, z: 1}

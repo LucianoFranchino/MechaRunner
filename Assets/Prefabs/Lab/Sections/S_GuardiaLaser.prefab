@@ -64,7 +64,7 @@ MonoBehaviour:
     localPosition: {x: 9, y: 0.8117981}
     localScale: {x: 0.42, y: 0.42, z: 0.42}
     stretchWithSpeed: 0
-    leadingEdge: 1.6648569
+    leadingEdge: 1.3285627
 --- !u!1001 &1886044432954981766
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -76,7 +76,7 @@ PrefabInstance:
     - target: {fileID: 1094569685305898071, guid: 6babb14f35597304cbbd032959d2457d,
         type: 3}
       propertyPath: m_Size.y
-      value: 5.19
+      value: 2.1117647
       objectReference: {fileID: 0}
     - target: {fileID: 1466855766604617667, guid: 6babb14f35597304cbbd032959d2457d,
         type: 3}
@@ -136,12 +136,42 @@ PrefabInstance:
     - target: {fileID: 2105203171462542505, guid: 6babb14f35597304cbbd032959d2457d,
         type: 3}
       propertyPath: m_Size.y
-      value: 5.19
+      value: 2.1117647
       objectReference: {fileID: 0}
     - target: {fileID: 2552341235436529347, guid: 6babb14f35597304cbbd032959d2457d,
         type: 3}
       propertyPath: m_Name
       value: Lab_LaserLow
+      objectReference: {fileID: 0}
+    - target: {fileID: 3279150231637349518, guid: 6babb14f35597304cbbd032959d2457d,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 4679437863956700782, guid: 6babb14f35597304cbbd032959d2457d,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 7731649142993338902, guid: 6babb14f35597304cbbd032959d2457d,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.192
+      objectReference: {fileID: 0}
+    - target: {fileID: 8199085389666660826, guid: 6babb14f35597304cbbd032959d2457d,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8458358447090645896, guid: 6babb14f35597304cbbd032959d2457d,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 9206369639056904141, guid: 6babb14f35597304cbbd032959d2457d,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.192
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
